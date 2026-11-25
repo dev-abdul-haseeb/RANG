@@ -26,7 +26,17 @@ the details of each hand.
 
 ## Go live
 
-### Web (Firebase Hosting)
+### Web (Vercel)
+
+Import the GitHub repo in Vercel and click **Deploy**. Nothing else to set:
+[`vercel.json`](vercel.json) holds the build command (`expo export --platform web`), the output
+folder (`dist`), the single-page-app rewrite and cache headers. The Firebase config comes from
+the committed `.env`.
+
+The layout is a centred, phone-width column on tablets and desktops. On very short browser
+windows the game page scrolls instead of squashing the table.
+
+### Web (Firebase Hosting, alternative)
 
 ```bash
 npx firebase-tools login          # once

@@ -3,7 +3,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BidPanel, RangPicker, RevealButton, StatusLine } from '../components/ActionPanel';
@@ -17,7 +17,7 @@ import { SUIT_SYMBOL, teamOf } from '../game/deck';
 import { canReveal, currentWinner, decidedTeam, legalCards, MIN_BID } from '../game/engine';
 import { Card, Seat as SeatId } from '../game/types';
 import { HUMAN, useRangGame } from '../hooks/useRangGame';
-import { colors, radius, teamColor } from '../theme';
+import { colors, MAX_CONTENT_WIDTH, radius, teamColor } from '../theme';
 
 const goHome = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
@@ -111,7 +111,7 @@ export default function GameScreen() {
 
   return (
     <LinearGradient colors={[colors.bgDeep, colors.bg]} style={styles.flex}>
-      <SafeAreaView style={styles.flex} edges={['top', 'bottom']}>
+      <SafeAreaView style={[styles.flex, styles.column]} edges={['top', 'bottom']}>
         {/* ---------- header */}
         <View style={styles.header}>
           <Pressable onPress={() => (state.matchOver ? goHome() : setConfirm('leave'))} style={styles.iconBtn} hitSlop={8} accessibilityLabel="Leave game">
@@ -129,6 +129,8 @@ export default function GameScreen() {
           </Pressable>
         </View>
 
+        {/* Scrolls only on very short screens (e.g. small laptop browsers); phones fit without scrolling. */}
+        <ScrollView style={styles.flex} contentContainerStyle={styles.scrollBody} bounces={false} showsVerticalScrollIndicator={false}>
         {/* ---------- scoreboard */}
         <View style={styles.board}>
           <ScoreBox label="Your team" value={state.teamTricks[0]} team={0} role={bidTeam === null ? '' : bidTeam === 0 ? `needs ${state.bid}` : `needs ${14 - state.bid}`} />
@@ -217,6 +219,7 @@ export default function GameScreen() {
             onCardPress={onCardPress}
           />
         </View>
+        </ScrollView>
       </SafeAreaView>
 
       <ResultModal
@@ -274,6 +277,7 @@ function ScoreBox({ label, value, team, role }: { label: string; value: number; 
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  column: { width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingTop: 4 },
   iconBtn: {
     width: 40,
@@ -318,7 +322,8 @@ const styles = StyleSheet.create({
   contractSub: { color: colors.textDim, fontSize: 10 },
   subBoard: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 6, paddingHorizontal: 12 },
   subText: { color: colors.textDim, fontSize: 12 },
-  tableWrap: { flex: 1, paddingHorizontal: 10, paddingVertical: 8 },
+  scrollBody: { flexGrow: 1 },
+  tableWrap: { flex: 1, minHeight: 330, paddingHorizontal: 10, paddingVertical: 8 },
   table: {
     flex: 1,
     borderRadius: 36,

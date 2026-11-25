@@ -3,6 +3,7 @@
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutUp, LinearTransition } from 'react-native-reanimated';
 import { Card, Suit } from '../game/types';
+import { MAX_CONTENT_WIDTH } from '../theme';
 import PlayingCard, { CARD_SIZES } from './PlayingCard';
 
 interface Props {
@@ -15,10 +16,12 @@ interface Props {
 }
 
 export default function Hand({ cards, playableIds, selectedId, trump, rangCardId, onCardPress }: Props) {
-  const { width } = useWindowDimensions();
-  const size = width >= 420 ? 'lg' : 'md';
+  const { width, height } = useWindowDimensions();
+  const columnWidth = Math.min(width, MAX_CONTENT_WIDTH);
+  // Bigger cards only when there is room both across and down (short laptop screens get md).
+  const size = columnWidth >= 420 && height >= 760 ? 'lg' : 'md';
   const cardW = CARD_SIZES[size].w;
-  const available = Math.min(width, 700) - 24;
+  const available = columnWidth - 24;
   // Overlap cards so the whole hand always fits on one row.
   const step = cards.length > 1 ? Math.min(cardW + 4, (available - cardW) / (cards.length - 1)) : 0;
   const total = cardW + step * Math.max(0, cards.length - 1);

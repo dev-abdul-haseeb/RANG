@@ -8,7 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import GameButton from '../components/GameButton';
 import { SUIT_SYMBOL } from '../game/deck';
 import { HistoryResult, loadHistory, MatchRecord } from '../services/history';
-import { colors, radius, teamColor } from '../theme';
+import { colors, MAX_CONTENT_WIDTH, radius, teamColor } from '../theme';
 
 function formatDate(ms: number) {
   const d = new Date(ms);
@@ -147,7 +147,7 @@ function Stat({ label, value, color = colors.text }: { label: string; value: str
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   screen: { flex: 1, backgroundColor: colors.bg },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 6 },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 6, width: '100%', maxWidth: MAX_CONTENT_WIDTH + 80, alignSelf: 'center' },
   iconBtn: {
     width: 40,
     height: 40,
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
   },
   iconText: { color: colors.text, fontSize: 26, fontWeight: '700', marginTop: -2 },
   title: { color: colors.gold, fontSize: 20, fontWeight: '900' },
-  list: { padding: 14, paddingBottom: 40, gap: 10 },
+  list: { padding: 14, paddingBottom: 40, gap: 10, width: '100%', maxWidth: MAX_CONTENT_WIDTH + 80, alignSelf: 'center' },
   sourceRow: { alignItems: 'center', marginBottom: 8 },
   source: { color: colors.textDim, fontSize: 12, fontWeight: '700' },
   error: { color: colors.danger, fontSize: 11, textAlign: 'center', marginBottom: 8 },

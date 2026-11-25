@@ -28,4 +28,7 @@ export const colors = {
 
 export const radius = { sm: 8, md: 14, lg: 22, xl: 30 };
 
+/** Widest the game column gets on tablets / desktop browsers (kept phone-like and centred). */
+export const MAX_CONTENT_WIDTH = 560;
+
 export const teamColor = (team: number) => (team === 0 ? colors.us : colors.them);
