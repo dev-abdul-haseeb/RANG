@@ -1,25 +1,54 @@
 {
   "expo": {
-    "name": "rang",
+    "name": "Rang",
     "slug": "rang",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.devabdulhaseeb.rang",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#120A1F",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.devabdulhaseeb.rang",
+      "versionCode": 1
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "Rang",
+      "shortName": "Rang",
+      "themeColor": "#120A1F",
+      "backgroundColor": "#120A1F",
+      "description": "Rang: the hidden-trump team card game. Bid, hide your rang, and win tricks in pairs."
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#120A1F"
+        }
+      ]
+    ],
+    "scheme": "rang",
+    "backgroundColor": "#120A1F",
+    "description": "Rang: the hidden-trump team card game. Bid, hide your rang, and win tricks in pairs."
   }
 }

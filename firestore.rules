@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Security rules for the Rang score history.
+// Paste these into Firebase console → Firestore Database → Rules.
+// Anyone may add a finished match with the expected shape and read matches,
+// but nobody can edit or delete a saved result.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rangMatches/{matchId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(
+                         ['playerId', 'playerName', 'handsWon', 'won', 'hands', 'target', 'playedAt'])
+                    && request.resource.data.playerId is string
+                    && request.resource.data.playerId.size() <= 40
+                    && request.resource.data.playerName is string
+                    && request.resource.data.playerName.size() <= 20
+                    && request.resource.data.won is bool
+                    && request.resource.data.target in [1, 2, 3]
+                    && request.resource.data.hands is list
+                    && request.resource.data.hands.size() <= 5;
+      allow update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
