@@ -108,3 +108,4 @@ Built with **react-native-reanimated**: dealing cards (`FadeInDown` with stagger
 in from each player's side and flying to the trick winner, a spring lift on the selected card,
 a pulsing turn ring, a 3D flip when the rang is revealed, a pop-in when the pile is collected,
 falling suit symbols on a win, and springy buttons.
+Built by me and [Saad Ahmad](https://github.com/SaadAhmad17-bit)
